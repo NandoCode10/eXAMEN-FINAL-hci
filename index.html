@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud al Día | Red de Atención Primaria</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y REGLA DE COLOR 60-30-10
+       ========================================================================== */
+    :root {
+      /* 60% Dominante */
+      --bg-principal: #FFFFFF;
+      --bg-suave: #F8FAFC;
+
+      /* 30% Secundario */
+      --azul-primario: #185FA5;
+      --azul-oscuro: #114477;
+      --celeste-ia: #E6F1FB;
+      --celeste-borde: #93C5FD;
+
+      /* 10% Acento */
+      --verde-acento: #3B6D11;
+      --verde-hover: #2E560D;
+      --verde-fondo: #EDF7E6;
+
+      /* Neutros y Accesibilidad (Alto contraste) */
+      --texto-oscuro: #111827;
+      --texto-secundario: #4B5563;
+      --borde-gris: #D1D5DB;
+      --alerta-bg: #FEF3C7;
+      --alerta-texto: #92400E;
+
+      /* Tipografía y Tamaños */
+      --fuente: 'Poppins', sans-serif;
+      --radio-card: 14px;
+      --radio-btn: 10px;
+      --sombra-suave: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --sombra-phone: 0 20px 40px rgba(24, 95, 165, 0.14);
+    }
+
+    /* ==========================================================================
+       2. RESET Y ESTILOS BASE ACCESIBLES (Mínimo 16px y targets >= 44px)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px; /* Base mínima accesible */
+    }
+
+    body {
+      font-family: var(--fuente);
+      background-color: var(--bg-principal);
+      color: var(--texto-oscuro);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--azul-primario);
+      outline-offset: 2px;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Botones globales con altura mínima de 44px (Affordance & Accesibilidad) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radio-btn);
+      border: 2px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-verde {
+      background-color: var(--verde-acento);
+      color: #FFFFFF;
+    }
+
+    .btn-verde:hover:not(:disabled) {
+      background-color: var(--verde-hover);
+    }
+
+    .btn-verde:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-azul-borde {
+      background-color: #FFFFFF;
+      color: var(--azul-primario);
+      border-color: var(--azul-primario);
+    }
+
+    .btn-azul-borde:hover {
+      background-color: var(--celeste-ia);
+    }
+
+    /* ==========================================================================
+       3. BARRA DE NAVEGACIÓN
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-principal);
+      border-bottom: 1px solid var(--borde-gris);
+    }
+
+    .navbar-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+      text-decoration: none;
+    }
+
+    .logo-icono {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      color: var(--texto-oscuro);
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--celeste-ia);
+      color: var(--azul-primario);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 56px;
+      background: linear-gradient(180deg, var(--celeste-ia) 0%, var(--bg-principal) 100%);
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #FFFFFF;
+      color: var(--azul-primario);
+      border: 1px solid var(--celeste-borde);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--azul-primario);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      color: var(--texto-secundario);
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .hero .btn-verde {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================================================
+       5. SECCIÓN MOCKUPS INTERACTIVOS ("Una experiencia para cada persona")
+       ========================================================================== */
+    .seccion-experiencias {
+      padding: 64px 0;
+      background-color: var(--bg-principal);
+    }
+
+    .seccion-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .seccion-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+      color: var(--texto-oscuro);
+      margin-bottom: 12px;
+    }
+
+    .seccion-header p {
+      color: var(--texto-secundario);
+      font-size: 1.05rem;
+    }
+
+    /* Grid de 3 columnas en escritorio, 1 columna en móvil */
+    .grid-mockups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .grid-mockups {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+    }
+
+    .columna-mockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .segmento-titulo {
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .segmento-etiqueta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--azul-primario);
+    }
+
+    .segmento-titulo h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--texto-oscuro);
+    }
+
+    /* Marco de teléfono hecho con CSS puro */
+    .phone-frame {
+      width: 100%;
+      max-width: 380px;
+      background-color: #1F2937;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: var(--sombra-phone);
+      border: 3px solid #374151;
+    }
+
+    .phone-notch {
+      width: 120px;
+      height: 18px;
+      background-color: #1F2937;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      margin: 0 auto 4px;
+    }
+
+    .phone-screen {
+      background-color: var(--bg-principal);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 680px;
+      position: relative;
+      font-size: 16px; /* Escalable en Pantalla 1 */
+    }
+
+    /* Modo letra grande para Pantalla 1 (Adultos mayores) */
+    .phone-screen.letra-grande {
+      font-size: 19px;
+    }
+
+    .phone-screen.letra-grande .app-header h4 {
+      font-size: 1.25em;
+    }
+
+    /* Encabezado azul dentro de cada app */
+    .app-header {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-header-izq {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-header h4 {
+      font-size: 1.15em;
+      font-weight: 600;
+    }
+
+    .btn-icon-header {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .btn-icon-header:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .app-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       6. COMPONENTES INTERNOS DE LAS 3 PANTALLAS
+       ========================================================================== */
+
+    /* --- PANTALLA 1: Adultos mayores --- */
+    .progreso-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progreso-texto {
+      font-size: 0.9em;
+      font-weight: 600;
+      color: var(--azul-primario);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progreso-barra {
+      width: 100%;
+      height: 8px;
+      background-color: var(--celeste-ia);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progreso-relleno {
+      width: 50%; /* Paso 2 de 4 */
+      height: 100%;
+      background-color: var(--azul-primario);
+      border-radius: 999px;
+    }
+
+    .pregunta-grande {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+    }
+
+    .opciones-servicio {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-opcion {
+      width: 100%;
+      min-height: 58px;
+      padding: 12px 14px;
+      border-radius: var(--radio-card);
+      border: 2px solid var(--borde-gris);
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      font-size: 1em;
+      font-weight: 600;
+      color: var(--texto-oscuro);
+    }
+
+    .card-opcion-izq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-opcion-izq i {
+      font-size: 1.5em;
+      color: var(--azul-primario);
+    }
+
+    .card-opcion .check-icono {
+      font-size: 1.4em;
+      color: transparent;
+    }
+
+    /* Estado seleccionado en verde (Retroalimentación inmediata) */
+    .card-opcion.seleccionada {
+      border-color: var(--verde-acento);
+      background-color: var(--verde-fondo);
+      color: var(--verde-acento);
+    }
+
+    .card-opcion.seleccionada .card-opcion-izq i,
+    .card-opcion.seleccionada .check-icono {
+      color: var(--verde-acento);
+    }
+
+    .btn-asistente {
+      width: 100%;
+      min-height: 48px;
+      background-color: var(--celeste-ia);
+      color: var(--azul-primario);
+      border: 2px solid var(--celeste-borde);
+      border-radius: var(--radio-btn);
+      font-weight: 600;
+      font-size: 0.95em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+    }
+
+    .btn-asistente:hover {
+      background-color: #d6e8f9;
+    }
+
+    .mensaje-voz {
+      background-color: var(--celeste-ia);
+      border-left: 4px solid var(--azul-primario);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92em;
+      color: var(--azul-oscuro);
+      font-weight: 500;
+      display: none;
+    }
+
+    .mensaje-voz.visible {
+      display: block;
+    }
+
+    .acciones-dobles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .acciones-dobles .btn {
+      width: 100%;
+      padding: 10px 8px;
+      font-size: 0.95em;
+    }
+
+    .enlace-llamar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--azul-primario);
+      font-weight: 600;
+      font-size: 0.95em;
+      text-decoration: underline;
+    }
+
+    /* Confirmación Pantalla 1 */
+    .vista-confirmacion {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 8px;
+      margin: auto 0;
+    }
+
+    .vista-confirmacion.visible {
+      display: flex;
+    }
+
+    .circulo-check {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--verde-acento);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+    }
+
+    .resumen-cita {
+      width: 100%;
+      background-color: var(--bg-suave);
+      border: 1px solid var(--borde-gris);
+      border-radius: var(--radio-card);
+      padding: 14px;
+      text-align: left;
+      font-size: 0.95em;
+    }
+
+    .badge-sms {
+      background-color: var(--verde-fondo);
+      color: var(--verde-acento);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    /* --- PANTALLA 2: Padres, madres y cuidadores --- */
+    .fila-avatares {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .avatar-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--borde-gris);
+      border-radius: 12px;
+      padding: 8px 4px;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--texto-oscuro);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .avatar-circulo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--celeste-ia);
+      color: var(--azul-primario);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .avatar-btn.activo {
+      border-color: var(--verde-acento);
+      background-color: var(--verde-fondo);
+    }
+
+    .avatar-btn.activo .avatar-circulo {
+      background-color: var(--verde-acento);
+      color: #FFFFFF;
+    }
+
+    /* Tarjeta IA (Celeste claro #E6F1FB, borde punteado) */
+    .card-ia {
+      background-color: var(--celeste-ia);
+      border: 2px dashed var(--azul-primario);
+      border-radius: var(--radio-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-ia-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--azul-oscuro);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .card-ia-header i {
+      color: var(--azul-primario);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-ia-acciones {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .btn-descartar {
+      background-color: #FFFFFF;
+      color: var(--texto-secundario);
+      border: 1px solid var(--borde-gris);
+    }
+
+    .btn-descartar:hover {
+      background-color: #F3F4F6;
+      color: var(--texto-oscuro);
+    }
+
+    /* Tarjeta de Campaña */
+    .card-campana {
+      border: 1px solid var(--borde-gris);
+      border-radius: var(--radio-card);
+      padding: 14px;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .campana-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .campana-top h5 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+    }
+
+    .badge-vigente {
+      background-color: var(--verde-fondo);
+      color: var(--verde-acento);
+      border: 1px solid var(--verde-acento);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .campana-meta {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+    }
+
+    .campana-meta li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .campana-meta i {
+      color: var(--azul-primario);
+      font-size: 1.1rem;
+    }
+
+    /* Divulgación progresiva: Desplegable de requisitos */
+    .acordeon-btn {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--bg-suave);
+      border: 1px solid var(--borde-gris);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--azul-primario);
+    }
+
+    .acordeon-contenido {
+      display: none;
+      padding: 10px 12px;
+      background-color: var(--bg-suave);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--texto-oscuro);
+    }
+
+    .acordeon-contenido.abierto {
+      display: block;
+    }
+
+    .acordeon-contenido ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feedback-reserva {
+      display: none;
+      background-color: var(--verde-fondo);
+      color: var(--verde-acento);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .feedback-reserva.visible {
+      display: block;
+    }
+
+    .fuente-oficial {
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+      text-align: center;
+      margin-top: auto;
+    }
+
+    /* --- PANTALLA 3: Personas activas / poco tiempo --- */
+    .card-turno-rapido {
+      border: 2px solid var(--verde-acento);
+      background-color: var(--verde-fondo);
+      border-radius: var(--radio-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .turno-rapido-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--texto-oscuro);
+    }
+
+    .turno-rapido-info i {
+      color: var(--verde-acento);
+      font-size: 1.3rem;
+      margin-top: 2px;
+    }
+
+    .explicacion-ia {
+      display: none;
+      background-color: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.86rem;
+      color: var(--texto-oscuro);
+      border: 1px solid var(--celeste-borde);
+    }
+
+    .explicacion-ia.visible {
+      display: block;
+    }
+
+    .aviso-medico {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--borde-gris);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--alerta-texto);
+    }
+
+    /* Filtros tipo chip */
+    .chips-filtros {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--borde-gris);
+      background-color: #FFFFFF;
+      color: var(--texto-oscuro);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .chip.activo {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      border-color: var(--azul-primario);
+    }
+
+    /* Lista de sedes con orden consistente (tiempo · copago · espera) */
+    .lista-sedes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-sede {
+      border: 1px solid var(--borde-gris);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background-color: #FFFFFF;
+    }
+
+    .card-sede-nombre {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--azul-primario);
+      margin-bottom: 4px;
+    }
+
+    .card-sede-datos {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--texto-oscuro);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .separador-punto {
+      color: var(--azul-primario);
+      font-weight: 700;
+    }
+
+    /* Barra de navegación inferior Pantalla 3 */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--borde-gris);
+      background-color: #FFFFFF;
+      margin-top: auto;
+    }
+
+    .bottom-nav-item {
+      min-height: 56px;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--texto-secundario);
+    }
+
+    .bottom-nav-item i {
+      font-size: 1.25rem;
+    }
+
+    .bottom-nav-item.activo {
+      color: var(--azul-primario);
+    }
+
+    /* ==========================================================================
+       7. SECCIÓN CÓMO FUNCIONA (3 pasos)
+       ========================================================================== */
+    .seccion-como-funciona {
+      padding: 64px 0;
+      background-color: var(--bg-suave);
+      border-top: 1px solid var(--borde-gris);
+      border-bottom: 1px solid var(--borde-gris);
+    }
+
+    .grid-pasos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-pasos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-paso {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde-gris);
+      border-radius: var(--radio-card);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .paso-icono {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background-color: var(--celeste-ia);
+      color: var(--azul-primario);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+    }
+
+    .card-paso h3 {
+      font-size: 1.25rem;
+      color: var(--azul-primario);
+      margin-bottom: 8px;
+    }
+
+    .card-paso p {
+      color: var(--texto-secundario);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       8. FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-marca h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-marca p {
+      color: var(--celeste-ia);
+      max-width: 420px;
+    }
+
+    .footer-contacto {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-contacto a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .footer-contacto a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--celeste-ia);
+    }
+
+    .sello-oficial {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. BARRA DE NAVEGACIÓN
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="contenedor navbar-contenido">
+      <a href="#inicio" class="logo" aria-label="Salud al Día - Inicio">
+        <span class="logo-icono"><i class="ti ti-heartbeat"></i></span>
+        <span>Salud al Día</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ======================================================================
+         2. HERO
+         ====================================================================== -->
+    <section class="hero">
+      <div class="contenedor">
+        <span class="hero-badge">
+          <i class="ti ti-shield-check"></i> Red de Centros de Atención Primaria
+        </span>
+        <h1>Tu salud, sin vueltas</h1>
+        <p>Encuentra atención, campañas y chequeos en un solo lugar</p>
+        <a href="#servicios" class="btn btn-verde">
+          <i class="ti ti-calendar-plus"></i> Agendar cita
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SECCIÓN: "UNA EXPERIENCIA PARA CADA PERSONA" (3 MOCKUPS INTERACTIVOS)
+         ====================================================================== -->
+    <section id="servicios" class="seccion-experiencias">
+      <div class="contenedor">
+        <div class="seccion-header">
+          <h2>Una experiencia para cada persona</h2>
+          <p>Interfaz adaptada a cada necesidad. Prueba directamente las tres vistas interactivas.</p>
+        </div>
+
+        <div class="grid-mockups">
+
+          <!-- ================================================================
+               PANTALLA 1: Adultos mayores y personas con poca experiencia digital
+               ================================================================ -->
+          <article class="columna-mockup">
+            <div class="segmento-titulo">
+              <span class="segmento-etiqueta">Perfil 1 · Accesibilidad Guiada</span>
+              <h3>Adultos mayores y poca experiencia digital</h3>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen" id="screen-1">
+                <!-- Encabezado azul con flecha volver y botón Aa -->
+                <div class="app-header">
+                  <div class="app-header-izq">
+                    <button type="button" class="btn-icon-header" id="btn-volver-top-1" aria-label="Volver al paso anterior">
+                      <i class="ti ti-arrow-left"></i>
+                    </button>
+                    <h4>Agendar cita</h4>
+                  </div>
+                  <button type="button" class="btn-icon-header" id="btn-tamano-letra" aria-label="Agrandar tamaño de letra" title="Agrandar letra">
+                    Aa
+                  </button>
+                </div>
+
+                <!-- Cuerpo principal Paso 2 de 4 -->
+                <div class="app-body" id="vista-paso-1">
+                  <div class="progreso-box">
+                    <div class="progreso-texto">
+                      <span>Paso 2 de 4</span>
+                      <span>50%</span>
+                    </div>
+                    <div class="progreso-barra" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="4">
+                      <div class="progreso-relleno"></div>
+                    </div>
+                  </div>
+
+                  <p class="pregunta-grande">¿Qué necesitas?</p>
+
+                  <!-- 3 tarjetas grandes con ícono -->
+                  <div class="opciones-servicio" role="radiogroup" aria-label="Selecciona un servicio">
+                    <button type="button" class="card-opcion seleccionada" data-servicio="Consulta médica" aria-checked="true">
+                      <span class="card-opcion-izq">
+                        <i class="ti ti-stethoscope"></i>
+                        <span>Consulta médica</span>
+                      </span>
+                      <i class="ti ti-circle-check-filled check-icono"></i>
+                    </button>
+
+                    <button type="button" class="card-opcion" data-servicio="Vacuna" aria-checked="false">
+                      <span class="card-opcion-izq">
+                        <i class="ti ti-vaccine"></i>
+                        <span>Vacuna</span>
+                      </span>
+                      <i class="ti ti-circle-check-filled check-icono"></i>
+                    </button>
+
+                    <button type="button" class="card-opcion" data-servicio="Taller de bienestar" aria-checked="false">
+                      <span class="card-opcion-izq">
+                        <i class="ti ti-heart-handshake"></i>
+                        <span>Taller de bienestar</span>
+                      </span>
+                      <i class="ti ti-circle-check-filled check-icono"></i>
+                    </button>
+                  </div>
+
+                  <!-- Botón Hablar con el asistente -->
+                  <button type="button" class="btn-asistente" id="btn-asistente-voz">
+                    <i class="ti ti-microphone"></i>
+                    <span>Hablar con el asistente</span>
+                  </button>
+
+                  <div class="mensaje-voz" id="mensaje-voz" role="status" aria-live="polite">
+                    <i class="ti ti-volume"></i> “Te escucho… ¿Qué servicio necesitas?”
+                  </div>
+
+                  <!-- Botones Volver y Siguiente -->
+                  <div class="acciones-dobles">
+                    <button type="button" class="btn btn-azul-borde" id="btn-volver-1">Volver</button>
+                    <button type="button" class="btn btn-verde" id="btn-siguiente-1">Siguiente</button>
+                  </div>
+
+                  <a href="tel:014118000" class="enlace-llamar">
+                    <i class="ti ti-phone-call"></i> Prefiero llamar
+                  </a>
+                </div>
+
+                <!-- Pantalla de Confirmación (Estado tras presionar Siguiente) -->
+                <div class="app-body vista-confirmacion" id="vista-confirmacion-1" aria-live="polite">
+                  <div class="circulo-check">
+                    <i class="ti ti-check"></i>
+                  </div>
+                  <h5 style="font-size: 1.3em; color: var(--verde-acento);">¡Cita confirmada!</h5>
+                  <div class="resumen-cita">
+                    <p><strong>Servicio:</strong> <span id="resumen-servicio-texto">Consulta médica</span></p>
+                    <p><strong>Fecha:</strong> Mañana, 9:30 a. m.</p>
+                    <p><strong>Sede:</strong> Centro de Salud Jesús María</p>
+                  </div>
+                  <p class="badge-sms">
+                    <i class="ti ti-message-check"></i> Te enviamos un SMS con los detalles
+                  </p>
+                  <button type="button" class="btn btn-azul-borde" id="btn-reiniciar-1" style="width: 100%; margin-top: 8px;">
+                    Hacer otra reserva
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               PANTALLA 2: Padres, madres y cuidadores
+               ================================================================ -->
+          <article class="columna-mockup">
+            <div class="segmento-titulo">
+              <span class="segmento-etiqueta">Perfil 2 · Gestión Familiar</span>
+              <h3>Padres, madres y cuidadores</h3>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <!-- Encabezado azul Mi familia -->
+                <div class="app-header">
+                  <h4>Mi familia</h4>
+                  <button type="button" class="btn-icon-header" aria-label="Notificaciones familiares">
+                    <i class="ti ti-bell"></i>
+                  </button>
+                </div>
+
+                <div class="app-body">
+                  <!-- Fila de avatares -->
+                  <div class="fila-avatares" role="group" aria-label="Integrantes de la familia">
+                    <button type="button" class="avatar-btn" data-miembro="Yo">
+                      <span class="avatar-circulo">Yo</span>
+                      <span>Yo</span>
+                    </button>
+                    <button type="button" class="avatar-btn activo" data-miembro="Sofía">
+                      <span class="avatar-circulo">S</span>
+                      <span>Sofía<br><small style="font-weight:400;">5 años</small></span>
+                    </button>
+                    <button type="button" class="avatar-btn" data-miembro="Papá">
+                      <span class="avatar-circulo">P</span>
+                      <span>Papá<br><small style="font-weight:400;">70 años</small></span>
+                    </button>
+                    <button type="button" class="avatar-btn" id="btn-agregar-familiar" aria-label="Agregar familiar">
+                      <span class="avatar-circulo"><i class="ti ti-plus"></i></span>
+                      <span>Agregar</span>
+                    </button>
+                  </div>
+
+                  <!-- Tarjeta de sugerencia IA (celeste, borde punteado, destellos) -->
+                  <div class="card-ia" id="card-ia-familia">
+                    <div class="card-ia-header">
+                      <i class="ti ti-sparkles"></i>
+                      <p>Sofía cumple los requisitos para la vacunación infantil</p>
+                    </div>
+                    <div class="card-ia-acciones">
+                      <button type="button" class="btn btn-verde btn-mini" id="btn-aceptar-ia-2">Aceptar</button>
+                      <button type="button" class="btn btn-descartar btn-mini" id="btn-descartar-ia-2">Descartar</button>
+                    </div>
+                  </div>
+
+                  <!-- Tarjeta de campaña Vacunación infantil -->
+                  <div class="card-campana" id="card-campana-vacuna">
+                    <div class="campana-top">
+                      <h5>Vacunación infantil</h5>
+                      <span class="badge-vigente">Vigente</span>
+                    </div>
+
+                    <ul class="campana-meta">
+                      <li><i class="ti ti-calendar-event"></i> Sáb 20 dic, 8:00 a 13:00</li>
+                      <li><i class="ti ti-map-pin"></i> Sede San Borja</li>
+                      <li><i class="ti ti-users"></i> <strong><span id="contador-cupos">12</span> cupos disponibles</strong> · 2 a 10 años</li>
+                    </ul>
+
+                    <!-- Divulgación progresiva: Requisitos y qué llevar -->
+                    <button type="button" class="acordeon-btn" id="btn-requisitos" aria-expanded="false" aria-controls="panel-requisitos">
+                      <span>Requisitos y qué llevar</span>
+                      <i class="ti ti-chevron-down" id="icono-requisitos"></i>
+                    </button>
+                    <div class="acordeon-contenido" id="panel-requisitos">
+                      <ul>
+                        <li>DNI del menor</li>
+                        <li>Carné de vacunación</li>
+                        <li>Llegar 15 min antes</li>
+                      </ul>
+                    </div>
+
+                    <div class="feedback-reserva" id="feedback-cupo-2" role="status">
+                      <i class="ti ti-circle-check"></i> Cupo reservado para Sofía
+                    </div>
+
+                    <div class="acciones-dobles" style="margin-top: 2px;">
+                      <button type="button" class="btn btn-verde" id="btn-reservar-campana">Reservar</button>
+                      <button type="button" class="btn btn-azul-borde" id="btn-compartir-wa">
+                        <i class="ti ti-brand-whatsapp"></i> Compartir
+                      </button>
+                    </div>
+                  </div>
+
+                  <p class="fuente-oficial">
+                    <i class="ti ti-rosette-discount-check"></i> Fuente oficial · actualizado hoy 8:00
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               PANTALLA 3: Personas activas o trabajadoras con poco tiempo
+               ================================================================ -->
+          <article class="columna-mockup">
+            <div class="segmento-titulo">
+              <span class="segmento-etiqueta">Perfil 3 · Rapidez y Control</span>
+              <h3>Personas activas con poco tiempo</h3>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <!-- Encabezado azul Hola, Ana -->
+                <div class="app-header">
+                  <h4>Hola, Ana</h4>
+                  <button type="button" class="btn-icon-header" aria-label="Notificaciones de Ana">
+                    <i class="ti ti-bell"></i>
+                  </button>
+                </div>
+
+                <div class="app-body" style="padding-bottom: 10px;">
+                  <!-- Tarjeta destacada con borde verde -->
+                  <div class="card-turno-rapido">
+                    <div class="turno-rapido-info">
+                      <i class="ti ti-bolt"></i>
+                      <span>Próximo turno disponible: Hoy 6:30 p. m. · Sede Miraflores</span>
+                    </div>
+                    <button type="button" class="btn btn-verde" id="btn-agendar-rapido" style="width: 100%;">
+                      Agendar
+                    </button>
+                  </div>
+
+                  <!-- Tarjeta recomendación IA con control del usuario -->
+                  <div class="card-ia" id="card-ia-ana">
+                    <div class="card-ia-header">
+                      <i class="ti ti-sparkles"></i>
+                      <p>Chequeo de vista, porque trabajas frente a una pantalla</p>
+                    </div>
+
+                    <div class="explicacion-ia" id="explicacion-ia-ana">
+                      <p>Sugerido según tu perfil laboral de oficina (más de 6 h diarias en monitor) para prevenir fatiga visual.</p>
+                      <p class="aviso-medico">
+                        <i class="ti ti-info-circle"></i> Esta recomendación no reemplaza el diagnóstico médico
+                      </p>
+                    </div>
+
+                    <div class="card-ia-acciones">
+                      <button type="button" class="btn btn-azul-borde btn-mini" id="btn-ver-porque" aria-expanded="false">
+                        Ver por qué
+                      </button>
+                      <button type="button" class="btn btn-descartar btn-mini" id="btn-descartar-ia-3">
+                        Descartar
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Filtros tipo chip -->
+                  <div class="chips-filtros" role="group" aria-label="Ordenar sedes por">
+                    <button type="button" class="chip activo" data-criterio="cerca">Cerca</button>
+                    <button type="button" class="chip" data-criterio="horario">Horario</button>
+                    <button type="button" class="chip" data-criterio="costo">Costo</button>
+                  </div>
+
+                  <!-- Lista de sedes (Orden estricto: tiempo · copago · espera) -->
+                  <div class="lista-sedes" id="lista-sedes-ana">
+                    <div class="card-sede">
+                      <div class="card-sede-nombre">Sede Miraflores</div>
+                      <div class="card-sede-datos">
+                        <span>15 min</span>
+                        <span class="separador-punto">·</span>
+                        <span>S/ 20</span>
+                        <span class="separador-punto">·</span>
+                        <span>10 min</span>
+                      </div>
+                    </div>
+
+                    <div class="card-sede">
+                      <div class="card-sede-nombre">Sede Surco</div>
+                      <div class="card-sede-datos">
+                        <span>25 min</span>
+                        <span class="separador-punto">·</span>
+                        <span>S/ 15</span>
+                        <span class="separador-punto">·</span>
+                        <span>30 min</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Barra de navegación inferior -->
+                <nav class="bottom-nav" aria-label="Menú inferior de la aplicación">
+                  <button type="button" class="bottom-nav-item activo">
+                    <i class="ti ti-home"></i>
+                    <span>Inicio</span>
+                  </button>
+                  <button type="button" class="bottom-nav-item">
+                    <i class="ti ti-search"></i>
+                    <span>Buscar</span>
+                  </button>
+                  <button type="button" class="bottom-nav-item">
+                    <i class="ti ti-calendar"></i>
+                    <span>Mis citas</span>
+                  </button>
+                  <button type="button" class="bottom-nav-item">
+                    <i class="ti ti-user"></i>
+                    <span>Perfil</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECCIÓN: "CÓMO FUNCIONA" (3 pasos con ícono)
+         ====================================================================== -->
+    <section id="como-funciona" class="seccion-como-funciona">
+      <div class="contenedor">
+        <div class="seccion-header">
+          <h2>Cómo funciona</h2>
+          <p>Tres pasos claros para cuidar tu bienestar sin trámites innecesarios.</p>
+        </div>
+
+        <div class="grid-pasos">
+          <div class="card-paso">
+            <div class="paso-icono"><i class="ti ti-search"></i></div>
+            <h3>1. Busca</h3>
+            <p>Encuentra consultas preventivas, campañas de vacunación o chequeos rápidos cerca de ti.</p>
+          </div>
+
+          <div class="card-paso">
+            <div class="paso-icono"><i class="ti ti-click"></i></div>
+            <h3>2. Elige</h3>
+            <p>Compara tiempos de viaje, copago y espera con información transparente y actualizada.</p>
+          </div>
+
+          <div class="card-paso">
+            <div class="paso-icono"><i class="ti ti-circle-check"></i></div>
+            <h3>3. Confirma</h3>
+            <p>Reserva en segundos y recibe el recordatorio directo en tu celular o por SMS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       5. FOOTER
+       ======================================================================== -->
+  <footer id="contacto" class="footer">
+    <div class="contenedor">
+      <div class="footer-grid">
+        <div class="footer-marca">
+          <h3><i class="ti ti-heartbeat"></i> Salud al Día</h3>
+          <p>Plataforma digital de atención primaria preventiva, vacunación y talleres de bienestar comunitario.</p>
+        </div>
+
+        <div class="footer-contacto">
+          <a href="tel:014118000">
+            <i class="ti ti-phone"></i> Central telefónica: (01) 411-8000
+          </a>
+          <a href="mailto:contacto@saludaldia.gob.pe">
+            <i class="ti ti-mail"></i> contacto@saludaldia.gob.pe
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Salud al Día. Todos los derechos reservados.</span>
+        <span class="sello-oficial">
+          <i class="ti ti-shield-check"></i> Información oficial de la red de centros de salud
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: INTERACTIVIDAD Y PRINCIPIOS HCI
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ======================================================================
+         LÓGICA PANTALLA 1: Adultos mayores y poca experiencia digital
+         ====================================================================== */
+      const screen1 = document.getElementById('screen-1');
+      const btnTamanoLetra = document.getElementById('btn-tamano-letra');
+      const opcionesServicio = document.querySelectorAll('#screen-1 .card-opcion');
+      const btnAsistenteVoz = document.getElementById('btn-asistente-voz');
+      const mensajeVoz = document.getElementById('mensaje-voz');
+      const btnSiguiente1 = document.getElementById('btn-siguiente-1');
+      const btnVolver1 = document.getElementById('btn-volver-1');
+      const btnVolverTop1 = document.getElementById('btn-volver-top-1');
+      const vistaPaso1 = document.getElementById('vista-paso-1');
+      const vistaConfirmacion1 = document.getElementById('vista-confirmacion-1');
+      const resumenServicioTexto = document.getElementById('resumen-servicio-texto');
+      const btnReiniciar1 = document.getElementById('btn-reiniciar-1');
+
+      let servicioSeleccionado = 'Consulta médica';
+
+      // Agrandar o restaurar tamaño de letra ("Aa")
+      btnTamanoLetra.addEventListener('click', () => {
+        const esGrande = screen1.classList.toggle('letra-grande');
+        btnTamanoLetra.setAttribute('aria-pressed', esGrande);
+        btnTamanoLetra.style.backgroundColor = esGrande ? '#3B6D11' : '';
+      });
+
+      // Selección de tarjeta de servicio con retroalimentación inmediata en verde
+      opcionesServicio.forEach((tarjeta) => {
+        tarjeta.addEventListener('click', () => {
+          opcionesServicio.forEach((t) => {
+            t.classList.remove('seleccionada');
+            t.setAttribute('aria-checked', 'false');
+          });
+          tarjeta.classList.add('seleccionada');
+          tarjeta.setAttribute('aria-checked', 'true');
+          servicioSeleccionado = tarjeta.dataset.servicio;
+        });
+      });
+
+      // Asistente de voz simulado
+      btnAsistenteVoz.addEventListener('click', () => {
+        mensajeVoz.classList.toggle('visible');
+      });
+
+      // Prevención de errores: bloqueo del botón al enviar ("Reservando…")
+      btnSiguiente1.addEventListener('click', () => {
+        btnSiguiente1.disabled = true;
+        btnSiguiente1.textContent = 'Reservando…';
+
+        setTimeout(() => {
+          resumenServicioTexto.textContent = servicioSeleccionado;
+          vistaPaso1.style.display = 'none';
+          vistaConfirmacion1.classList.add('visible');
+
+          // Restaurar estado del botón para futuros usos
+          btnSiguiente1.disabled = false;
+          btnSiguiente1.textContent = 'Siguiente';
+        }, 900);
+      });
+
+      // Volver / Reiniciar flujo de Pantalla 1
+      const volverAPaso = () => {
+        vistaConfirmacion1.classList.remove('visible');
+        vistaPaso1.style.display = 'flex';
+      };
+
+      btnReiniciar1.addEventListener('click', volverAPaso);
+      btnVolverTop1.addEventListener('click', volverAPaso);
+      btnVolver1.addEventListener('click', () => {
+        mensajeVoz.textContent = 'Estás en el Paso 2 de 4. Elige una opción o presiona Siguiente.';
+        mensajeVoz.classList.add('visible');
+      });
+
+      /* ======================================================================
+         LÓGICA PANTALLA 2: Padres, madres y cuidadores
+         ====================================================================== */
+      const avatares = document.querySelectorAll('.avatar-btn[data-miembro]');
+      const btnAgregarFamiliar = document.getElementById('btn-agregar-familiar');
+      const cardIaFamilia = document.getElementById('card-ia-familia');
+      const btnAceptarIa2 = document.getElementById('btn-aceptar-ia-2');
+      const btnDescartarIa2 = document.getElementById('btn-descartar-ia-2');
+      const btnRequisitos = document.getElementById('btn-requisitos');
+      const panelRequisitos = document.getElementById('panel-requisitos');
+      const iconoRequisitos = document.getElementById('icono-requisitos');
+      const btnReservarCampana = document.getElementById('btn-reservar-campana');
+      const contadorCupos = document.getElementById('contador-cupos');
+      const feedbackCupo2 = document.getElementById('feedback-cupo-2');
+      const btnCompartirWa = document.getElementById('btn-compartir-wa');
+
+      // Selección de integrante familiar
+      avatares.forEach((avatar) => {
+        avatar.addEventListener('click', () => {
+          avatares.forEach((a) => a.classList.remove('activo'));
+          avatar.classList.add('activo');
+        });
+      });
+
+      btnAgregarFamiliar.addEventListener('click', () => {
+        btnAgregarFamiliar.querySelector('span:last-child').textContent = 'Listo';
+        setTimeout(() => {
+          btnAgregarFamiliar.querySelector('span:last-child').textContent = 'Agregar';
+        }, 1200);
+      });
+
+      // Control del usuario sobre la IA: Aceptar o Descartar
+      btnDescartarIa2.addEventListener('click', () => {
+        cardIaFamilia.style.display = 'none';
+      });
+
+      btnAceptarIa2.addEventListener('click', () => {
+        cardIaFamilia.style.borderStyle = 'solid';
+        cardIaFamilia.style.borderColor = '#3B6D11';
+        cardIaFamilia.style.backgroundColor = '#EDF7E6';
+        btnAceptarIa2.textContent = 'Aplicada ✓';
+        btnAceptarIa2.disabled = true;
+      });
+
+      // Divulgación progresiva: desplegable de requisitos
+      btnRequisitos.addEventListener('click', () => {
+        const abierto = panelRequisitos.classList.toggle('abierto');
+        btnRequisitos.setAttribute('aria-expanded', abierto);
+        iconoRequisitos.className = abierto ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
+      });
+
+      // Reservar cupo (descuenta 1 cupo y confirma)
+      let cuposDisponibles = 12;
+      btnReservarCampana.addEventListener('click', () => {
+        if (cuposDisponibles > 0) {
+          cuposDisponibles -= 1;
+          contadorCupos.textContent = cuposDisponibles;
+          feedbackCupo2.classList.add('visible');
+          btnReservarCampana.textContent = 'Reservado ✓';
+          btnReservarCampana.disabled = true;
+        }
+      });
+
+      // Compartir campaña por WhatsApp
+      btnCompartirWa.addEventListener('click', () => {
+        const texto = encodeURIComponent('Campaña de Vacunación infantil en Salud al Día - Sáb 20 dic, Sede San Borja.');
+        window.open(`https://wa.me/?text=${texto}`, '_blank', 'noopener');
+      });
+
+      /* ======================================================================
+         LÓGICA PANTALLA 3: Personas activas o trabajadoras con poco tiempo
+         ====================================================================== */
+      const btnAgendarRapido = document.getElementById('btn-agendar-rapido');
+      const cardIaAna = document.getElementById('card-ia-ana');
+      const btnVerPorque = document.getElementById('btn-ver-porque');
+      const explicacionIaAna = document.getElementById('explicacion-ia-ana');
+      const btnDescartarIa3 = document.getElementById('btn-descartar-ia-3');
+      const chipsFiltros = document.querySelectorAll('.chip');
+      const listaSedesAna = document.getElementById('lista-sedes-ana');
+      const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+
+      // Agendar turno rápido
+      btnAgendarRapido.addEventListener('click', () => {
+        btnAgendarRapido.textContent = 'Turno agendado · Hoy 6:30 p. m. ✓';
+        btnAgendarRapido.disabled = true;
+      });
+
+      // Control y transparencia de la IA ("Ver por qué" y "Descartar")
+      btnVerPorque.addEventListener('click', () => {
+        const visible = explicacionIaAna.classList.toggle('visible');
+        btnVerPorque.setAttribute('aria-expanded', visible);
+        btnVerPorque.textContent = visible ? 'Ocultar' : 'Ver por qué';
+      });
+
+      btnDescartarIa3.addEventListener('click', () => {
+        cardIaAna.style.display = 'none';
+      });
+
+      // Datos de sedes (Orden de renderizado siempre: tiempo · copago · espera)
+      const sedesData = [
+        { nombre: 'Sede Miraflores', tiempo: 15, copago: 20, espera: 10 },
+        { nombre: 'Sede Surco', tiempo: 25, copago: 15, espera: 30 }
+      ];
+
+      function renderizarSedes(criterio) {
+        const ordenadas = [...sedesData].sort((a, b) => {
+          if (criterio === 'cerca') return a.tiempo - b.tiempo;
+          if (criterio === 'costo') return a.copago - b.copago;
+          if (criterio === 'horario') return a.espera - b.espera; // Menor espera = atención más próxima
+          return 0;
+        });
+
+        listaSedesAna.innerHTML = ordenadas.map((sede) => `
+          <div class="card-sede">
+            <div class="card-sede-nombre">${sede.nombre}</div>
+            <div class="card-sede-datos">
+              <span>${sede.tiempo} min</span>
+              <span class="separador-punto">·</span>
+              <span>S/ ${sede.copago}</span>
+              <span class="separador-punto">·</span>
+              <span>${sede.espera} min</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Interacción de chips de filtro
+      chipsFiltros.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chipsFiltros.forEach((c) => c.classList.remove('activo'));
+          chip.classList.add('activo');
+          renderizarSedes(chip.dataset.criterio);
+        });
+      });
+
+      // Navegación inferior de Pantalla 3
+      bottomNavItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          bottomNavItems.forEach((i) => i.classList.remove('activo'));
+          item.classList.add('activo');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
